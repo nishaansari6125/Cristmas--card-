@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102820">
+<title>Personalised Christmas Wish — Digital Greeting Card</title>
+<style>
+:root{--pine:#102820;--pine2:#173b30;--gold:#f3d58a;--cream:#fff8e9;--red:#a83c3c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,"Times New Roman",serif;color:var(--cream);background:radial-gradient(circle at 50% 0,#315b45 0,#102820 48%,#081b16 100%);overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.flake{position:absolute;top:-20px;color:#fff;opacity:.85;animation:fall linear infinite;text-shadow:0 0 8px #fff}
+@keyframes fall{to{transform:translateY(110vh) translateX(35px) rotate(180deg)}}
+.wrap{width:min(920px,92vw);margin:28px auto 50px;position:relative;z-index:1}
+.top{text-align:center;margin:0 auto 18px}
+.eyebrow{letter-spacing:.24em;text-transform:uppercase;font:600 11px Arial,sans-serif;color:#d7c58f}
+h1{font-size:clamp(32px,7vw,58px);line-height:1.05;color:var(--gold);font-weight:normal;margin:10px 0;text-shadow:0 0 22px #e8c87555}
+.sub{font:14px Arial,sans-serif;color:#d8e3d8}
+.card{position:relative;overflow:hidden;border:1px solid #e8ce8b99;border-radius:22px;background:linear-gradient(145deg,#1d4938,#0c251d 65%,#102b22);box-shadow:0 25px 80px #0008,inset 0 0 45px #f4d58a0d;padding:clamp(22px,5vw,52px);text-align:center}
+.card:before,.card:after{content:"✦";position:absolute;color:#e7ca82;font-size:22px;animation:twinkle 2s ease-in-out infinite alternate}
+.card:before{top:20px;left:24px}.card:after{right:24px;bottom:20px;animation-delay:1s}
+@keyframes twinkle{from{opacity:.35;transform:scale(.75)}to{opacity:1;transform:scale(1.25)}}
+.tree{width:min(250px,60vw);height:260px;margin:4px auto 10px;position:relative;filter:drop-shadow(0 8px 16px #0007)}
+.layer{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #236444}
+.l1{--w:52px;--h:78px;top:15px}.l2{--w:82px;--h:100px;top:65px;border-bottom-color:#1e593d}.l3{--w:112px;--h:120px;top:115px;border-bottom-color:#174b34}
+.trunk{position:absolute;bottom:0;left:calc(50% - 13px);width:26px;height:40px;background:#765039;border-radius:3px}
+.star{position:absolute;top:-2px;left:calc(50% - 15px);font-size:31px;color:#ffe7a3;text-shadow:0 0 18px #ffdf77;animation:twinkle 1.5s infinite alternate}
+.bauble{position:absolute;width:12px;height:12px;border-radius:50%;background:#d7a64d;box-shadow:0 0 12px #f8d77d;z-index:2}
+.b1{top:98px;left:34%}.b2{top:145px;right:30%;background:#b64b48}.b3{top:190px;left:27%;background:#e8d9b2}.b4{top:205px;right:25%;background:#b64b48}
+.greeting{font-size:clamp(25px,5vw,38px);color:var(--gold);margin:12px 0}
+.message{max-width:590px;margin:0 auto;color:#f5f0e3;font-size:clamp(15px,2.5vw,18px);line-height:1.7}
+.signature{margin:24px 0 0;color:#e8c97d;font-size:20px;font-style:italic}
+.sparkle{color:#f1d48b;letter-spacing:10px;margin-top:22px}
+.panel{margin:18px auto 0;padding:18px;border:1px solid #ffffff26;border-radius:16px;background:#ffffff0c;font-family:Arial,sans-serif}
+.panel h2{font:600 15px Arial,sans-serif;color:#f2d58b;margin:0 0 12px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input,textarea{width:100%;border:1px solid #cbbd8a66;border-radius:10px;padding:12px;background:#081b16;color:#fff;font:14px Arial,sans-serif;outline:none}
+textarea{min-height:74px;resize:vertical;grid-column:1/-1}
+input:focus,textarea:focus{border-color:var(--gold)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+button{border:0;border-radius:999px;padding:12px 18px;background:var(--gold);color:#14271d;font-weight:700;cursor:pointer}
+button.secondary{background:transparent;color:#f7e8c2;border:1px solid #e7d39c88}
+button:hover{filter:brightness(1.08)}
+.note{text-align:center;color:#b9c9bd;font:12px/1.5 Arial,sans-serif;margin:15px 0}
+@media(max-width:600px){.fields{grid-template-columns:1fr}.tree{height:230px}.l3{top:105px}.panel{padding:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main class="wrap">
+  <header class="top">
+    <div class="eyebrow">A little magic, made personal</div>
+    <h1>Merry Christmas</h1>
+    <div class="sub">A personalised digital greeting card</div>
+  </header>
+  <section class="card" aria-live="polite">
+    <div class="tree" aria-label="Decorated Christmas tree">
+      <div class="star">★</div><div class="layer l1"></div><div class="layer l2"></div><div class="layer l3"></div>
+      <i class="bauble b1"></i><i class="bauble b2"></i><i class="bauble b3"></i><i class="bauble b4"></i><div class="trunk"></div>
+    </div>
+    <div class="greeting">Dear <span id="recipient">Friend</span>,</div>
+    <p class="message" id="message">May your Christmas sparkle with joy, your home be filled with warmth, and the year ahead bring you beautiful new beginnings.</p>
+    <div class="signature">With warm wishes ♡</div>
+    <div class="sparkle">✧ ❄ ✧ ❄ ✧</div>
+  </section>
+  <section class="panel">
+    <h2>Personalise your card</h2>
+    <div class="fields">
+      <input id="nameInput" maxlength="40" placeholder="Recipient's name" aria-label="Recipient's name">
+      <input id="fromInput" maxlength="40" placeholder="Your name (optional)" aria-label="Sender name">
+      <textarea id="messageInput" maxlength="240" aria-label="Greeting message">May your Christmas sparkle with joy, your home be filled with warmth, and the year ahead bring you beautiful new beginnings.</textarea>
+    </div>
+    <div class="actions">
+      <button id="update">Update card</button>
+      <button class="secondary" id="share">Copy personalised link</button>
+      <button class="secondary" id="reset">Reset</button>
+    </div>
+    <p class="note" id="status">Change the name and message, then copy the link to share your personalised card.</p>
+  </section>
+  <p class="note">Designed as a digital greeting • Works in modern mobile and desktop browsers</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function apply(){
+ const n=$('nameInput').value.trim()||'Friend';
+ const f=$('fromInput').value.trim();
+ $('recipient').textContent=n;
+ $('message').textContent=$('messageInput').value.trim()||'Wishing you a joyful Christmas and a wonderful year ahead.';
+ document.querySelector('.signature').textContent=f?`With warm wishes, ${f} ♡`:'With warm wishes ♡';
+}
+$('update').addEventListener('click',()=>{apply();$('status').textContent='Your card has been updated.'});
+$('reset').addEventListener('click',()=>{$('nameInput').value='';$('fromInput').value='';$('messageInput').value='May your Christmas sparkle with joy, your home be filled with warmth, and the year ahead bring you beautiful new beginnings.';apply();$('status').textContent='Card reset.'});
+$('share').addEventListener('click',async()=>{
+ apply();
+ const u=new URL(location.href);
+ u.searchParams.set('to',$('nameInput').value.trim()||'Friend');
+ u.searchParams.set('from',$('fromInput').value.trim());
+ u.searchParams.set('msg',$('messageInput').value.trim());
+ try{await navigator.clipboard.writeText(u.toString());$('status').textContent='Personalised link copied. Share it with your recipient.'}
+ catch(e){$('status').textContent='Copy is unavailable here. After publishing the page, copy its URL and add ?to=Name to personalise it.'}
+});
+const params=new URLSearchParams(location.search);
+$('nameInput').value=params.get('to')||'';
+$('fromInput').value=params.get('from')||'';
+if(params.has('msg'))$('messageInput').value=params.get('msg');
+apply();
+const snow=$('snow');
+for(let i=0;i<32;i++){const s=document.createElement('span');s.className='flake';s.textContent='❄';s.style.left=(Math.random()*100)+'%';s.style.animationDuration=(7+Math.random()*12)+'s';s.style.animationDelay=(-Math.random()*18)+'s';s.style.fontSize=(8+Math.random()*12)+'px';snow.appendChild(s)}
+</script>
+</body>
+</html>
